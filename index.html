@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayxanı affediyormusun?</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #f7f2ed, #e8e1dc); color: #292522;
+  }
+  main { width: min(100%, 440px); text-align: center; }
+  h1 { font-size: clamp(27px, 7vw, 38px); margin: 0 0 14px; font-weight: 750; }
+  #message { min-height: 56px; font-size: 18px; line-height: 1.5; margin: 0 0 24px; color: #625650; }
+  .buttons { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 64px; }
+  button {
+    border: 0; border-radius: 14px; padding: 13px 29px; min-width: 100px;
+    font-size: 17px; font-weight: 700; cursor: pointer;
+    transition: transform .25s ease, opacity .25s ease, padding .25s ease;
+  }
+  #yes { background: #34302d; color: white; }
+  #no { background: #d9d0c9; color: #302a26; }
+  button:focus-visible { outline: 3px solid #9b8171; outline-offset: 4px; }
+  .success { font-size: 27px !important; font-weight: 750; color: #34302d !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ayxanı affediyormusun?</h1>
+  <p id="message" aria-live="polite"> </p>
+  <div class="buttons" id="buttons">
+    <button id="yes" type="button">Hə</button>
+    <button id="no" type="button">Yox</button>
+  </div>
+</main>
+<script>
+  const yes = document.getElementById('yes');
+  const no = document.getElementById('no');
+  const message = document.getElementById('message');
+  let noCount = 0;
+  let yesWarned = false;
+
+  yes.addEventListener('click', () => {
+    if (!yesWarned && noCount === 0) {
+      message.textContent = 'Bu qədər tez razı olma, bir az fikirləş...';
+      yesWarned = true;
+      return;
+    }
+    message.textContent = 'Birtanesin Naz xanım 🦦';
+    message.classList.add('success');
+    document.getElementById('buttons').remove();
+  });
+
+  no.addEventListener('click', () => {
+    noCount++;
+    if (noCount === 1) {
+      message.textContent = 'Yaxşı fikirləş, Naz xanım.';
+      no.style.transform = 'scale(.72)';
+    } else if (noCount === 2) {
+      message.textContent = 'Yox demə, yoxa çıxasan!';
+      no.style.transform = 'scale(.42)';
+      no.style.opacity = '.8';
+    } else {
+      message.textContent = 'Yaxşı, istədiyini seç.';
+      no.remove();
+    }
+  });
+</script>
+</body>
+</html>
